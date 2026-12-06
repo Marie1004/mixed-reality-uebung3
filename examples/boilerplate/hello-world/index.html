@@ -7,14 +7,94 @@
     <script src="../../../dist/aframe.js"></script>
   </head>
   <body>
-    <a-scene>
+    <a-scene light="defaultLightsEnabled: false"> <!-- Disabling default lights -->
+      <!-- 
+      Adding Light Components
+
+      A light component defines the entity as a light source.
+      A-Frame supports the following light types: ambient, directional, hemisphere, point, and spot.
+
+
+      Ambient Light:
+      It is a global light source that affects all objects in the scene equally.
+      Ambient light is often used to simulate indirect lighting.
+      It can be combined with other light types to create more realistic lighting effects.
+      It has no direction and does not cast shadows, but beacuse of it, shadows are not fully black.
+      
+
+      Directional Light:
+      It is a light source that emits light which is infinitely far away and
+      shines in a specific direction.
+      Directional light is often used to simulate sunlight or moonlight.
+      Directional lights are the most efficient type for adding realtime shadows to a scene.
+
+      Directional lights are the most efficient type for adding realtime shadows to a scene.
+      <a-light type="directional" light="castShadow:true;" position="1 1 1" intensity="0.5" shadow-camera-automatic="#objects"></a-light>
+
+      - shadow-camera-automatic:
+        Configuration maps to
+      - light.shadowCameraAutomatic:
+        tells the light to automatically update the shadow camera to be the minimum size and
+        position to encompass the target elements.
+
+
+      Hemisphere Light:
+      It is a light source that simulates the effect of light coming from the sky and ground.
+      Hemisphere light is often used to simulate outdoor lighting conditions.
+      -->
+      <a-entity light="type: ambient; color: #CCC; intensity: 0.5;"></a-entity>
+      <!-- Simulating Sunlight -->
+      <a-entity light="type: directional;
+                       castShadow: true;
+                       color: #EEE;
+                       intensity: 0.5;
+                       shadowCameraVisible: true;"
+                position="-1 1 0">
+      </a-entity>
+      
+      <!-- We can specify the direction of the directional light with its orientation by creating a child entity it targets. -->
+      <!--a-light type="directional"
+               position="0 0 0"
+               rotation="-70 0 0"
+               target="#directionaltarget">
+        <a-entity id="directionaltarget" position="-1 0 -1"></a-entity>
+      </a-light>
+      -->
+      <!--
+      <a-light type="directional"
+               light="castShadow:true;"
+               position="1 2 3"
+               intensity="0.4"
+               shadow-camera-automatic="#objects">
+      </a-light>
+      -->
+
+      <!--
+      Position has to be an attribute on its own.
+      Otherwise, the light will not cast shadows,
+      because the position would be ignored.
+      -->
+      <a-entity light="type: hemisphere;
+      castShadow: true;
+      color: #BDE4FF;
+      groundColor: #5ED100;
+      intensity: 1.4;
+      shadow-camera-automatic:#objects"
+      position="-1 2 1"
+      >
+      </a-entity>
+
+
+      <!-- Adding Shadows -->
+      <a-gltf-model src="tree.gltf" shadow="cast: true"></a-gltf-model>
+
 
       <a-sphere position="0 1.25 -1" radius="1.25" color="#EF2D5E"></a-sphere>
       <a-box position="-1 0.5 1" rotation="0 45 0" width="1" height="1" depth="1"  color="#4CC3D9"></a-box>
       <a-cylinder position="1 0.75 1" radius="0.5" height="1.5" color="#FFC65D"></a-cylinder>
-      <a-plane rotation="-90 0 0" width="4" height="4" color="#7BC8A4"></a-plane>
+      <a-circle id="ground" radius="10" rotation="-90 0 0" color="#5ED100" shadow="receive: true"></a-circle>
 
-      <a-sky color="#ECECEC"></a-sky>
+      <a-sky color="#BDE4FF"></a-sky>
       <a-entity position="0 0 3.8">
         <a-camera></a-camera>
       </a-entity>
