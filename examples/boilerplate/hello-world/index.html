@@ -4,10 +4,19 @@
     <meta charset="utf-8">
     <title>Hello, World! • A-Frame</title>
     <meta name="description" content="Hello, World! • A-Frame">
-    <script src="../../../dist/aframe.js"></script>
+    <!--script src="../../../dist/aframe.js"></script-->
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
   </head>
   <body>
-    <a-scene light="defaultLightsEnabled: false"> <!-- Disabling default lights -->
+    <!--
+    - light="defaultLightsEnabled: false":
+      - Disables the default lights that A-Frame adds to the scene.
+
+    - shadow="type: pcfsoft":
+      - Enables soft shadows for the scene.
+    -->
+    <a-scene light="defaultLightsEnabled: false"
+             shadow="type: pcfsoft">
       <!-- 
       Adding Light Components
 
@@ -42,57 +51,77 @@
       It is a light source that simulates the effect of light coming from the sky and ground.
       Hemisphere light is often used to simulate outdoor lighting conditions.
       -->
-      <a-entity light="type: ambient; color: #CCC; intensity: 0.5;"></a-entity>
+      <a-entity light="type: ambient;
+                       color: #CCC;
+                       intensity: 1.4;">
+      </a-entity>
       <!-- Simulating Sunlight -->
+      <!-- Without a target, a directional light shines along its local -z axis (horizontal),
+           so it would never hit the ground. The target makes it shine down onto the origin. -->
+      <a-entity id="sunTarget" position="0 0 0"></a-entity>
       <a-entity light="type: directional;
                        castShadow: true;
                        color: #EEE;
-                       intensity: 0.5;
-                       shadowCameraVisible: true;"
-                position="-1 1 0">
+                       intensity: 1.2;
+                       target: #sunTarget;
+                       shadowCameraAutomatic: #objects;"
+                position="-3 6 3">
       </a-entity>
       
       <!-- We can specify the direction of the directional light with its orientation by creating a child entity it targets. -->
-      <!--a-light type="directional"
+      <a-light type="directional"
                position="0 0 0"
                rotation="-70 0 0"
-               target="#directionaltarget">
+               target="#directionaltarget"
+               light="castShadow: false;
+                      intensity: 0.5">
         <a-entity id="directionaltarget" position="-1 0 -1"></a-entity>
       </a-light>
-      -->
-      <!--
+      
       <a-light type="directional"
                light="castShadow:true;"
-               position="1 2 3"
-               intensity="0.4"
+               position="-1 2 3"
+               intensity="2"
                shadow-camera-automatic="#objects">
       </a-light>
-      -->
+      
 
       <!--
       Position has to be an attribute on its own.
-      Otherwise, the light will not cast shadows,
-      because the position would be ignored.
+      Otherwise, the position would be ignored.
       -->
       <a-entity light="type: hemisphere;
-      castShadow: true;
-      color: #BDE4FF;
-      groundColor: #5ED100;
-      intensity: 1.4;
-      shadow-camera-automatic:#objects"
-      position="-1 2 1"
-      >
+                       color: #BDE4FF;
+                       groundColor: #5ED100;
+                       intensity: 0.7;"
+                position="-1 2 1">
       </a-entity>
-
-
-      <!-- Adding Shadows -->
-      <a-gltf-model src="tree.gltf" shadow="cast: true"></a-gltf-model>
-
-
-      <a-sphere position="0 1.25 -1" radius="1.25" color="#EF2D5E"></a-sphere>
-      <a-box position="-1 0.5 1" rotation="0 45 0" width="1" height="1" depth="1"  color="#4CC3D9"></a-box>
-      <a-cylinder position="1 0.75 1" radius="0.5" height="1.5" color="#FFC65D"></a-cylinder>
-      <a-circle id="ground" radius="10" rotation="-90 0 0" color="#5ED100" shadow="receive: true"></a-circle>
+      
+      <a-sphere position="0 1.25 -1"
+                radius="1.25"
+                color="#EF2D5E"
+                shadow="cast: true">
+      </a-sphere>
+      <a-box position="-1 0.5 1"
+             rotation="0 45 0"
+             width="1"
+             height="1"
+             depth="1"
+             color="#4CC3D9" 
+             shadow="cast: true">
+      </a-box>
+      <a-cylinder position="1 0.75 1"
+                  radius="0.5"
+                  height="1.5"
+                  color="#FFC65D"
+                  shadow="cast: true">
+      </a-cylinder>
+      <a-circle id="ground"
+                radius="10"
+                rotation="-90 0 0"
+                color="#5ED100"
+                shadow="receive: true">
+      </a-circle>
 
       <a-sky color="#BDE4FF"></a-sky>
       <a-entity position="0 0 3.8">
