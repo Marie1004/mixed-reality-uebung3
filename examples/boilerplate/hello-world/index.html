@@ -96,25 +96,101 @@
                 position="-1 2 1">
       </a-entity>
       
-      <a-sphere position="-3 1.25 -1"
-                radius="1.25"
+      <!-- Ball -->
+      <a-sphere position="0 0.1 0.3"
+                radius="0.1"
                 color="#EF2D5E"
                 shadow="cast: true">
       </a-sphere>
-      <a-box position="-1 0.5 -4"
-             rotation="0 45 0"
-             width="1"
-             height="1"
-             depth="1"
-             color="#4CC3D9" 
-             shadow="cast: true">
-      </a-box>
-      <a-cylinder position="3 0.75 3"
-                  radius="0.5"
-                  height="1.5"
-                  color="#FFC65D"
-                  shadow="cast: true">
-      </a-cylinder>
+
+      <!-- Wall -->
+      <a-entity
+      position="-3 0 -2"
+      rotation="0 45 0">
+        <!-- 1st row -->
+        <a-entity>
+          <a-box position="1 0.25 0"
+                 width="1"
+                 height="0.5"
+                 depth="0.5"
+                 color="#fcf7eb" 
+                 shadow="cast: true">
+          </a-box>
+          <a-box  position="0 0.25 0.02"
+                 width="1"
+                 height="0.5"
+                 depth="0.5"
+                 color="#f2f2f2" 
+                 shadow="cast: true">
+          </a-box>
+          <a-box position="-1 0.25 0"
+                 width="1"
+                 height="0.5"
+                 depth="0.5"
+                 color="#f5f5f0" 
+                 shadow="cast: true">
+          </a-box>
+        </a-entity>
+        <!-- 2nd row -->
+        <a-entity position="0.5 0.5 0">
+          <a-box position="0.75 0.25 0"
+                 width="0.5"
+                 height="0.5"
+                 depth="0.5"
+                 color="#dde7e8" 
+                 shadow="cast: true">
+          </a-box>
+          <a-box  position="0 0.25 -0.02"
+                 width="1"
+                 height="0.5"
+                 depth="0.5"
+                 color="f5f5f0" 
+                 shadow="cast: true">
+          </a-box>
+          <a-box position="-1 0.25 0"
+                 width="1"
+                 height="0.5"
+                 depth="0.5"
+                 color="#dde7e8" 
+                 shadow="cast: true">
+          </a-box>
+          <a-box position="-1.75 0.25 0.01"
+                 width="0.5"
+                 height="0.5"
+                 depth="0.5"
+                 color="#f2f2f2" 
+                 shadow="cast: true">
+          </a-box>
+        </a-entity>
+        <!-- End of wall 1 -->
+        <a-entity position="1.6 0 0">
+          <a-cylinder position="0 0.6 0"
+                      radius="0.3"
+                      height="1.2"
+                      color="#f2f2f2"
+                      shadow="cast: true">
+          </a-cylinder>
+          <a-sphere position="0 1.4 0"
+                    radius="0.25"
+                    color="#dde7e8"
+                    shadow="cast: true">
+          </a-sphere>
+        </a-entity>
+        <!-- End of wall 2 -->
+        <a-entity position="-1.6 0 0">
+          <a-cylinder position="0 0.6 0"
+                      radius="0.3"
+                      height="1.2"
+                      color="#f2f2f2"
+                      shadow="cast: true">
+          </a-cylinder>
+          <a-sphere position="0 1.4 0"
+                    radius="0.25"
+                    color="#dde7e8"
+                    shadow="cast: true">
+          </a-sphere>
+        </a-entity>
+      </a-entity>
 
       <!--
       Grass texture credits:
@@ -122,10 +198,10 @@
       is licensed under CC Attribution-NonCommercial-NoDerivs
       (http://creativecommons.org/licenses/by-nc-nd/4.0/).
       -->
-     <a-assets>
-      <img id="grass-img"
-           src="../../assets/textures/stylized_grass_texture/textures/grass_baseColor.png">
-     </a-assets>
+      <a-assets>
+        <img id="grass-img"
+             src="../../assets/textures/stylized_grass_texture/textures/grass_baseColor.png">
+      </a-assets>
       <a-circle id="ground"
                 radius="10"
                 rotation="-90 0 0"
@@ -156,13 +232,6 @@
                     position="0 0.8 -1"
                     shadow="cast: true">
       </a-gltf-model>
-
-      <a-gltf-model src="#grass"
-                    scale="1 1 1"
-                    position="0 1 -1"
-                    shadow="cast: true">
-      </a-gltf-model>
-
 
 
       <a-sky color="#BDE4FF"></a-sky>
