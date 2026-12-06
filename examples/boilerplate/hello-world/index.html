@@ -5,7 +5,7 @@
     <title>Hello, World! • A-Frame</title>
     <meta name="description" content="Hello, World! • A-Frame">
     <!--script src="../../../dist/aframe.js"></script-->
-    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script> <!-- The newer version supports shadow casting -->
   </head>
   <body>
     <!--
@@ -84,7 +84,6 @@
                intensity="2"
                shadow-camera-automatic="#objects">
       </a-light>
-      
 
       <!--
       Position has to be an attribute on its own.
@@ -97,12 +96,12 @@
                 position="-1 2 1">
       </a-entity>
       
-      <a-sphere position="0 1.25 -1"
+      <a-sphere position="-3 1.25 -1"
                 radius="1.25"
                 color="#EF2D5E"
                 shadow="cast: true">
       </a-sphere>
-      <a-box position="-1 0.5 1"
+      <a-box position="-1 0.5 -4"
              rotation="0 45 0"
              width="1"
              height="1"
@@ -110,18 +109,61 @@
              color="#4CC3D9" 
              shadow="cast: true">
       </a-box>
-      <a-cylinder position="1 0.75 1"
+      <a-cylinder position="3 0.75 3"
                   radius="0.5"
                   height="1.5"
                   color="#FFC65D"
                   shadow="cast: true">
       </a-cylinder>
+
+      <!--
+      Grass texture credits:
+      "Stylized grass texture" (https://skfb.ly/oyyGU) by Zorak-Art
+      is licensed under CC Attribution-NonCommercial-NoDerivs
+      (http://creativecommons.org/licenses/by-nc-nd/4.0/).
+      -->
+     <a-assets>
+      <img id="grass-img"
+           src="../../assets/textures/stylized_grass_texture/textures/grass_baseColor.png">
+     </a-assets>
       <a-circle id="ground"
                 radius="10"
                 rotation="-90 0 0"
-                color="#5ED100"
+                material="src: #grass-img; repeat: 20 20"
                 shadow="receive: true">
       </a-circle>
+
+
+      <!--
+      Importing Object
+
+      Therefore the object has to be an glTF.
+      It is the standars format in a-frame.
+      -->
+      <!--
+      Shiba model credits:
+      "Shiba" (https://skfb.ly/6WxVW) by zixisun02
+      is licensed under Creative Commons Attribution
+      (http://creativecommons.org/licenses/by/4.0/).
+      -->
+      <a-assets>
+        <a-asset-item id="shiba" src="../../assets/models/shiba/scene.gltf"></a-asset-item>
+      </a-assets>
+    
+      <!-- Using the asset management system. -->
+      <a-gltf-model src="#shiba"
+                    scale="0.8 0.8 0.8"
+                    position="0 0.8 -1"
+                    shadow="cast: true">
+      </a-gltf-model>
+
+      <a-gltf-model src="#grass"
+                    scale="1 1 1"
+                    position="0 1 -1"
+                    shadow="cast: true">
+      </a-gltf-model>
+
+
 
       <a-sky color="#BDE4FF"></a-sky>
       <a-entity position="0 0 3.8">
